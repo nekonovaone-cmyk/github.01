@@ -2392,6 +2392,86 @@ body { margin: 0; font-family: var(--sans); color: var(--txt); word-break: keep-
 .jr-foot b { color: #fff !important; }
 .jr-foot .orn { color: #D5A8A1 !important; }
 </style>
+<style id="sale-model">
+/* ===== 판매 모델 ===== */
+.sm-list { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 6px 2px 70px; margin: -6px -2px -70px; overscroll-behavior-x: contain; }
+.sm-list::-webkit-scrollbar { display: none; }
+.sm-list > .sm { flex: 0 0 100%; scroll-snap-align: start; box-shadow: 0 26px 34px -30px rgba(36, 26, 27, .4); }
+.sm-nav { display: none; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.sm-car.has-many .sm-nav { display: flex; }
+.sm-car:not(.has-many) .sm-nav { display: flex; }
+.sm-nav__count { font: italic 500 1.5rem/1 var(--serif); color: #A89A9B; letter-spacing: .02em; }
+.sm-nav__count b { font-weight: 600; color: var(--vio); margin-right: 2px; }
+.sm-nav__right { display: flex; align-items: center; gap: 14px; }
+.sm-dots { display: flex; gap: 6px; }
+.sm-dots button { width: 8px; height: 8px; border-radius: 8px; border: 0; padding: 0; background: #D8CCC6; cursor: pointer; transition: width .25s ease, background .25s ease; }
+.sm-dots button[aria-current="true"] { width: 24px; background: var(--vio); }
+.sm-arr { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #DCD1CA; background: #fff; color: var(--noir); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+.sm-arr:hover { background: var(--noir); color: #fff; border-color: var(--noir); }
+.sm-arr:disabled { opacity: .35; pointer-events: none; }
+.sm-arr svg { width: 18px; height: 18px; }
+.sm-hint { display: none; margin-top: 14px; text-align: center; font-size: .82rem; color: #8B7D7E; }
+@media (max-width: 900px) { .sm-car.has-many .sm-hint { display: block; } }
+.sm { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; border-radius: 28px; overflow: hidden; background: #fff; border: 1px solid #E8DFD8; box-shadow: 0 34px 60px -40px rgba(36, 26, 27, .45); }
+.sm__media { position: relative; background: var(--noir); padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.sm__video { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #0E0A0B; }
+.sm__video iframe, .sm__video img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.sm__play { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.45)); cursor: pointer; }
+.sm__play span { width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,.95); display: grid; place-items: center; box-shadow: 0 16px 34px -12px rgba(0,0,0,.6); transition: transform .2s ease; }
+.sm__play:hover span { transform: scale(1.07); }
+.sm__play span::before { content: ''; border-left: 19px solid var(--noir); border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px; }
+.sm__novid { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #A89C9D; font-size: .9rem; }
+.sm__novid em { display: block; font: italic 1.6rem/1.2 var(--serif); color: var(--rose); margin-bottom: 4px; }
+.sm__credit { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sm__credit div { padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+.sm__credit small { display: block; font: italic .95rem/1 var(--serif); color: var(--rose); }
+.sm__credit b { display: block; margin-top: 6px; font-size: 1rem; color: #fff; font-weight: 700; }
+.sm__credit a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); }
+.sm__body { padding: 30px 32px 28px; display: flex; flex-direction: column; }
+.sm__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.sm__badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: .8rem; font-weight: 800; background: #F3EEEA; color: var(--noir); }
+.sm__badge--live { background: var(--vio); color: #fff; }
+.sm__badge--live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: nxPing 1.8s ease-out infinite; }
+.sm__badge--one { background: var(--noir); color: #fff; }
+.sm__en { margin-top: 18px; font: italic 1.25rem/1 var(--serif); color: var(--vio); }
+.sm__name { margin-top: 6px; font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; color: var(--noir); line-height: 1.3; }
+.sm__type { margin-top: 4px; font-size: .95rem; color: #7C6E6F; }
+.sm__type b { color: var(--noir); }
+.sm__price { margin: 18px 0 4px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sm__price strong { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; color: var(--noir); }
+.sm__price span { font-size: .85rem; color: #8B7D7E; }
+.sm__incl { margin-top: 18px; padding-top: 18px; border-top: 1px solid #EFE7E1; }
+.sm__incl h4 { font-size: .9rem; font-weight: 800; color: var(--noir); margin-bottom: 10px; }
+.sm__incl ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.sm__incl li { padding: 7px 12px; border-radius: 999px; background: var(--mist); border: 1px solid #ECE3DC; font-size: .85rem; font-weight: 600; color: #4E4243; }
+.sm__incl li.is-opt { background: #F6EAF0; border-color: #EBD3DF; color: #8A4466; }
+.sm__note { margin-top: 16px; font-size: .82rem; line-height: 1.65; color: #8B7D7E; word-break: keep-all; }
+.sm__cta { margin-top: auto; padding-top: 22px; display: flex; gap: 8px; flex-wrap: wrap; }
+.sm__cta .btn { flex: 1; justify-content: center; }
+.sm__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 14px; font-weight: 800; font-size: .95rem; text-decoration: none; background: var(--noir); color: #fff; transition: transform .2s ease, background .2s ease; flex: 1; }
+.sm__btn:hover { transform: translateY(-2px); background: var(--vio); }
+.sm__btn--ghost { background: transparent; color: var(--noir); border: 1.5px solid #DCD1CA; flex: 0 0 auto; }
+.sm__btn--ghost:hover { background: var(--mist); color: var(--noir); }
+/* 판매 완료 상태 */
+.sm[data-state="sold"] .sm__badge--live { background: #E5DEDA; color: #8B7D7E; }
+.sm[data-state="sold"] .sm__badge--live::before { animation: none; background: #B5AAA6; }
+.sm[data-state="sold"] .sm__price strong { color: #B5AAA6; text-decoration: line-through; }
+.sm[data-state="sold"] .sm__btn { pointer-events: none; background: #E5DEDA; color: #8B7D7E; }
+@media (max-width: 900px) {
+  .sm { grid-template-columns: 1fr; }
+  .sm__media { padding: 14px; }
+  .sm__body { padding: 24px 22px 24px; }
+}
+@media (max-width: 480px) {
+  .sm { border-radius: 22px; }
+  .sm__video { border-radius: 14px; }
+  .sm__name { font-size: 1.4rem; }
+  .sm__price strong { font-size: 1.85rem; }
+  .sm__credit div { padding: 10px 12px; }
+  .sm__cta { flex-direction: column; }
+  .sm__btn, .sm__btn--ghost { flex: none; width: 100%; }
+}
+</style>
 </head>
 <body>
 <section class="hero" id="top" style="position:relative">
@@ -2399,7 +2479,7 @@ body { margin: 0; font-family: var(--sans); color: var(--txt); word-break: keep-
   <header class="tb">
     <a class="tb__logo" href="#top"><b>Live2D Rigging</b><span>리깅 커미션</span></a>
     <nav class="tb__nav" aria-label="바로가기">
-      <a href="#menu" data-jump>메뉴</a><a href="#examples" data-jump>리깅 예시</a><a href="#process" data-jump>진행 과정</a><a href="#slots" data-jump>예약 현황</a><a href="#inquiry" data-jump>견적 · 문의</a>
+      <a href="#menu" data-jump>메뉴</a><a href="#sale" data-jump>판매 모델</a><a href="#examples" data-jump>리깅 예시</a><a href="#process" data-jump>진행 과정</a><a href="#slots" data-jump>예약 현황</a><a href="#inquiry" data-jump>견적 · 문의</a>
     </nav>
   </header>
   <div class="hero__in">
@@ -2411,7 +2491,7 @@ body { margin: 0; font-family: var(--sans); color: var(--txt); word-break: keep-
       <p class="hero__slot" id="heroSlotWrap"><i></i><span id="heroSlot">예약 현황 확인 중</span></p>
     </div>
     <div class="stage" id="showcase">
-      <div class="stage__frame"><iframe id="pvFrame" src="https://www.youtube-nocookie.com/embed/9Ehdze8WTd8?rel=0&modestbranding=1&playsinline=1" title="리깅 작업 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="stage__frame"><iframe id="pvFrame" src="https://www.youtube-nocookie.com/embed/6P7JwsZntds?rel=0&modestbranding=1&playsinline=1" title="리깅 작업 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="stage__bar">
         <div class="stage__now"><em>Now playing</em><b id="pvName"></b><span id="pvTags"></span></div>
         <div class="stage__nav"><button class="rd" id="pvPrev" type="button" aria-label="이전 작업"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="rd" id="pvNext" type="button" aria-label="다음 작업"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -2424,13 +2504,13 @@ body { margin: 0; font-family: var(--sans); color: var(--txt); word-break: keep-
 <script>
 /* ===== 작업 영상 (영상 추가·삭제는 이 목록만 고치면 돼요) ===== */
 var SC_VIDEOS = [
+    { id: "6P7JwsZntds", name: "구공일", platform: "" },
     { id: "9Ehdze8WTd8", name: "쿠잉", platform: "CHZZK" },
     { id: "B7JMb4uTo_A", name: "몽냐", platform: "CHZZK" },
     { id: "F-9i3QCwyac", name: "루치로", platform: "CHZZK" },
     { id: "3n33khIgAgc", name: "유우이", platform: "CHZZK" },
     { id: "Vwv1Ut-qEtg", name: "슬묘", platform: "CHZZK" },
-    { id: "GmHCBD8DT_4", name: "하주야", platform: "CHZZK" },
-    { id: "nKnbNQM_E6Y", name: "아야린", platform: "CHZZK" }
+    { id: "GmHCBD8DT_4", name: "하주야", platform: "CHZZK" }
 ];
 (function () {
   var V = SC_VIDEOS, cur = -1;
@@ -2538,6 +2618,99 @@ var SC_VIDEOS = [
 </div>
 </section>
 
+<!-- ======================= 판매 모델 =======================
+  ▸ 모델을 더 올리려면 <article class="sm"> ... </article> 를 통째로 복사해서 아래에 붙여 넣으세요.
+    (2개 이상이면 자동으로 옆으로 넘기기 · 화살표 · 점 표시가 생겨요)
+  ▸ 판매가 끝나면 data-state="sale" 를 data-state="sold" 로 바꾸고, 판매 중 → 판매 완료 로 고쳐 주세요.
+  ▸ 유튜브 영상: data-yt="" 안에 유튜브 주소의 v= 뒤 11자리를 넣으세요. (비워 두면 "영상 준비 중" 표시)
+  ▸ 메뉴 칩: 기본 구성은 <li>, 추가 옵션은 <li class="is-opt"> 로 넣으면 핑크색으로 구분돼요.
+============================================================== -->
+<section class="jr-sec jr-mist" id="sale" aria-label="판매 모델">
+<div class="jr-wrap">
+<div class="nx-head"><div><h2 class="nx-h2" data-en="Model for sale">판매 모델</h2><p class="nx-lede nx-rv" style="--rd:.15s">일러스트와 리깅이 완성된 모델을 <b>단 한 분께만</b> 판매해요.</p></div></div>
+<div class="sm-car">
+<div class="sm-nav" aria-hidden="false">
+  <p class="sm-nav__count"><b id="smNow">1</b>/ <span id="smTotal">1</span></p>
+  <div class="sm-nav__right">
+    <div class="sm-dots" id="smDots"></div>
+    <button type="button" class="sm-arr" id="smPrev" aria-label="이전 모델"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="sm-arr" id="smNext" aria-label="다음 모델"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+<div class="sm-list" id="smList">
+
+<article class="sm nx-rv" data-state="sale">
+  <div class="sm__media">
+    <div class="sm__video" data-yt="CbdNDoUEYa4" data-title="Kuma 판매 모델 영상"></div>
+    <div class="sm__credit">
+      <div><small>Illustration</small><b>MK3</b></div>
+      <div><small>Live2D</small><b>NEKONOVA</b></div>
+    </div>
+  </div>
+  <div class="sm__body">
+    <div class="sm__badges"><span class="sm__badge sm__badge--live">판매 중</span><span class="sm__badge sm__badge--one">1인 한정</span><span class="sm__badge">간단 가성비 리깅</span></div>
+    <p class="sm__en">Ready-made model</p>
+    <h3 class="sm__name">Kuma</h3>
+    <p class="sm__type"><b>LD 전신 리깅</b> · 간단 가성비 리깅 · 일러스트 + 리깅 완성본</p>
+    <div class="sm__price"><strong>₩600,000</strong><span>1인 한정 판매</span></div>
+    <div class="sm__incl">
+      <h4>포함된 구성</h4>
+      <ul>
+        <li>머리 XYZ / 몸 XYZ</li>
+        <li>눈동자 물리 · 눈썹 움직임</li>
+        <li>입 모양 12점 이상</li>
+        <li>머리카락 · 전신 의상 물리</li>
+        <li class="is-opt">간단 표정 6종</li>
+        <li class="is-opt">애니메이션 표정 1종</li>
+      </ul>
+    </div>
+    <p class="sm__note">※ 일러스트 작가님과 합을 맞춰 보며 만든 <b>간단 가성비 리깅</b>이에요. 정식 리깅 커미션(₩1,200,000)보다 가동 범위가 단순하게 제작되었어요.<br>※ 한 분께만 판매되며, 판매 후에는 같은 모델을 다시 판매하지 않아요.</p>
+    <div class="sm__cta"><a class="sm__btn" href="#inquiry" data-jump>구매 문의하기 <span aria-hidden="true">→</span></a></div>
+  </div>
+</article>
+
+</div>
+<p class="sm-hint">옆으로 넘겨서 다른 모델도 보세요</p>
+</div>
+</div>
+</section>
+<script>
+/* 판매 모델: 여러 개일 때 옆으로 넘기기 */
+(function () {
+  var list = document.getElementById('smList'); if (!list) return;
+  var car = list.parentNode, items = list.querySelectorAll('.sm'), n = items.length;
+  document.getElementById('smTotal').textContent = n;
+  car.classList.add('has-many');
+  var dots = document.getElementById('smDots'), prev = document.getElementById('smPrev'), next = document.getElementById('smNext'), now = document.getElementById('smNow');
+  for (var k = 0; k < n; k++) { var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', (k + 1) + '번째 모델'); d.setAttribute('data-i', k); dots.appendChild(d); }
+  function idx() { return Math.round(list.scrollLeft / (items[0].offsetWidth + 20)); }
+  function go(i) { i = Math.max(0, Math.min(n - 1, i)); list.scrollTo({ left: items[i].offsetLeft - list.offsetLeft, behavior: 'smooth' }); setTimeout(sync, 400); setTimeout(sync, 900); }
+  function sync() {
+    var i = Math.max(0, Math.min(n - 1, idx()));
+    now.textContent = i + 1; prev.disabled = i === 0; next.disabled = i === n - 1;
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+  }
+  prev.addEventListener('click', function () { go(idx() - 1); });
+  next.addEventListener('click', function () { go(idx() + 1); });
+  dots.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-i')); });
+  var t; list.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sync, 60); }, { passive: true });
+  list.addEventListener('scrollend', sync);
+  window.addEventListener('resize', sync);
+  sync();
+})();
+/* 판매 모델: 영상은 누를 때만 불러오기 (페이지 가볍게) */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.sm__video'), function (box) {
+    var id = (box.getAttribute('data-yt') || '').trim(), title = box.getAttribute('data-title') || '판매 모델 영상';
+    if (!/^[\w-]{11}$/.test(id)) { box.innerHTML = '<div class="sm__novid"><div><em>Coming soon</em>영상 준비 중이에요</div></div>'; return; }
+    box.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="' + title + '" loading="lazy"><button type="button" class="sm__play" aria-label="' + title + ' 재생"><span></span></button>';
+    box.querySelector('.sm__play').addEventListener('click', function () {
+      box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + title + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    });
+  });
+})();
+</script>
+
 <script>
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.ct__tab'));
@@ -2587,7 +2760,7 @@ var SC_VIDEOS = [
   if ('ResizeObserver' in window) new ResizeObserver(snap).observe(ind.parentNode);
 })();
 </script>
-<div class="lace lace--up" style="--lb:#FFFFFF" aria-hidden="true"></div>
+<div class="lace lace--up" style="--lb:#F8F5EE" aria-hidden="true"></div>
 <section class="nx-sec nx-sec--dark nx-rig" id="examples" aria-label="리깅 예시">
 <div class="nx-wrap">
 <div class="nx-head"><div><h2 class="nx-h2" data-en="Rigging">리깅 예시</h2><p class="nx-lede nx-rv" style="--rd:.15s">부위별 움직임과 연동 기능을 실제 작업 영상으로 확인하세요.</p></div></div>
