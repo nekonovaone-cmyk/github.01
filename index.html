@@ -2698,15 +2698,12 @@ var SC_VIDEOS = [
   window.addEventListener('resize', sync);
   sync();
 })();
-/* 판매 모델: 영상은 누를 때만 불러오기 (페이지 가볍게) */
+/* 판매 모델: 유튜브 영상 넣기 (화면 가까이 왔을 때 불러와서 페이지 가볍게) */
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll('.sm__video'), function (box) {
     var id = (box.getAttribute('data-yt') || '').trim(), title = box.getAttribute('data-title') || '판매 모델 영상';
     if (!/^[\w-]{11}$/.test(id)) { box.innerHTML = '<div class="sm__novid"><div><em>Coming soon</em>영상 준비 중이에요</div></div>'; return; }
-    box.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="' + title + '" loading="lazy"><button type="button" class="sm__play" aria-label="' + title + ' 재생"><span></span></button>';
-    box.querySelector('.sm__play').addEventListener('click', function () {
-      box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + title + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    });
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1" title="' + title + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   });
 })();
 </script>
