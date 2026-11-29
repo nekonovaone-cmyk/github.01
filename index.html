@@ -2401,7 +2401,8 @@ body { margin: 0; font-family: var(--sans); color: var(--txt); word-break: keep-
 .sm-car.has-many .sm-nav { display: flex; }
 .sm-car:not(.has-many) .sm-nav { display: flex; }
 .sm-nav__count { font: italic 500 1.5rem/1 var(--serif); color: #A89A9B; letter-spacing: .02em; }
-.sm-nav__count b { font-weight: 600; color: var(--vio); margin-right: 2px; }
+.sm-nav__count b { font-weight: 600; color: var(--vio); }
+.sm-nav__count i { font-style: normal; margin: 0 .3em; }
 .sm-nav__right { display: flex; align-items: center; gap: 14px; }
 .sm-dots { display: flex; gap: 6px; }
 .sm-dots button { width: 8px; height: 8px; border-radius: 8px; border: 0; padding: 0; background: #D8CCC6; cursor: pointer; transition: width .25s ease, background .25s ease; }
@@ -2630,7 +2631,7 @@ var SC_VIDEOS = [
 <div class="nx-head"><div><h2 class="nx-h2" data-en="Model for sale">판매 모델</h2><p class="nx-lede nx-rv" style="--rd:.15s">일러스트와 리깅이 완성된 모델을 <b>단 한 분께만</b> 판매해요.</p></div></div>
 <div class="sm-car">
 <div class="sm-nav" aria-hidden="false">
-  <p class="sm-nav__count"><b id="smNow">1</b>/ <span id="smTotal">1</span></p>
+  <p class="sm-nav__count"><b id="smNow">1</b><i aria-hidden="true">/</i><span id="smTotal">1</span></p>
   <div class="sm-nav__right">
     <div class="sm-dots" id="smDots"></div>
     <button type="button" class="sm-arr" id="smPrev" aria-label="이전 모델"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
