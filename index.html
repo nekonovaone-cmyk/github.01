@@ -2412,7 +2412,7 @@ body { margin: 0; font-family: var(--sans); color: var(--txt); word-break: keep-
 .sm-arr:disabled { opacity: .35; pointer-events: none; }
 .sm-arr svg { width: 18px; height: 18px; }
 .sm-hint { display: none; margin-top: 14px; text-align: center; font-size: .82rem; color: #8B7D7E; }
-@media (max-width: 900px) { .sm-car.has-many .sm-hint { display: block; } }
+@media (max-width: 900px) { .sm-car.has-many:not(.is-single) .sm-hint { display: block; } }
 .sm { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; border-radius: 28px; overflow: hidden; background: #fff; border: 1px solid #E8DFD8; box-shadow: 0 34px 60px -40px rgba(36, 26, 27, .45); }
 .sm__media { position: relative; background: var(--noir); padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .sm__video { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #0E0A0B; }
@@ -2653,7 +2653,7 @@ var SC_VIDEOS = [
     <p class="sm__en">Ready-made model</p>
     <h3 class="sm__name">Kuma</h3>
     <p class="sm__type"><b>LD 전신 리깅</b> · 간단 가성비 리깅 · 일러스트 + 리깅 완성본</p>
-    <div class="sm__price"><strong>₩600,000</strong><span>1인 한정 판매</span></div>
+    <div class="sm__price"><strong>문의 바람</strong><span>1인 한정 판매</span></div>
     <div class="sm__incl">
       <h4>포함된 구성</h4>
       <ul>
@@ -2682,6 +2682,7 @@ var SC_VIDEOS = [
   var car = list.parentNode, items = list.querySelectorAll('.sm'), n = items.length;
   document.getElementById('smTotal').textContent = n;
   car.classList.add('has-many');
+  if (n < 2) car.classList.add('is-single');
   var dots = document.getElementById('smDots'), prev = document.getElementById('smPrev'), next = document.getElementById('smNext'), now = document.getElementById('smNow');
   for (var k = 0; k < n; k++) { var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', (k + 1) + '번째 모델'); d.setAttribute('data-i', k); dots.appendChild(d); }
   function idx() { return Math.round(list.scrollLeft / (items[0].offsetWidth + 20)); }
