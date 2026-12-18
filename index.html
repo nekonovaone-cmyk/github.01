@@ -307,9 +307,11 @@ b, strong { font-weight: 700; }
 .fixed span { font-size: .82rem; }
 .fixed strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.pick { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: grid; gap: 3px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: #FFFFFF; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+.pick { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: grid; align-content: start; gap: 3px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: #FFFFFF; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
 .pick b { font-size: .96rem; color: var(--ink); padding-right: 22px; }
 .pick span { font-size: .78rem; color: var(--mute); line-height: 1.45; }
+.nw { white-space: nowrap; }
+.pick span.nw { color: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; }
 .pick span.pick__save { font-weight: 700; color: var(--rose); }
 .pick::after { content: ''; position: absolute; right: 14px; top: 15px; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-2); }
 .pick:hover { border-color: var(--ink); }
@@ -347,7 +349,7 @@ b, strong { font-weight: 700; }
 .opt__tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 6px; margin-top: 6px; }
 .tb { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 1px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-2); transition: all .15s ease; }
 .tb b { font-size: .78rem; color: var(--mute); }
-.tb span { font-size: .88rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tb span { font-size: .88rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tb[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .tb[aria-pressed="true"] b { color: var(--rose); }
 .tb:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
@@ -489,6 +491,9 @@ b, strong { font-weight: 700; }
   .step h3 { margin: 2px 0 0; }
   .opt__r { gap: 10px; }
   .opt__tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tb { padding: 9px 4px; text-align: center; }
+  .tb span { font-size: clamp(.72rem, 3.3vw, .88rem); letter-spacing: -.03em; }
+  .pick { padding: 13px 12px; }
   .opt__tiers .add { grid-column: 1 / -1; height: 40px; }
   .rcp__hd, .rcp__body, .rcp__tot, .rcp__act, .rcp__out { padding-left: 20px; padding-right: 20px; }
 }
@@ -638,7 +643,7 @@ b, strong { font-weight: 700; }
           <p class="basehint">이미 리깅을 받으셨다면 선택을 풀고 추가할 옵션만 고르시면 돼요.</p>        </div>
         <div class="card rv">
           <p class="card__t"><em>3</em>협업 작가 할인 <small>해당 시 선택</small></p>
-          <div class="cols"><button class="pick" type="button" data-c="Cooing" data-d="100000" data-b="" aria-pressed="false"><b>Cooing</b><span>일러스트 ₩100,000 할인</span><span class="pick__save">리깅 ₩100,000↓</span></button><button class="pick" type="button" data-c="쿠리" data-d="100000" data-b="" aria-pressed="false"><b>쿠리</b><span>일러스트 ₩50,000 할인</span><span class="pick__save">리깅 ₩100,000↓</span></button><button class="pick" type="button" data-c="피치" data-d="100000" data-b="표정 3종 무료" aria-pressed="false"><b>피치</b><span>일러스트 ₩50,000 할인</span><span class="pick__save">리깅 ₩100,000↓ + 표정 3종 무료</span></button><button class="pick" type="button" data-c="맹이" data-d="100000" data-b="" aria-pressed="false"><b>맹이</b><span>일러스트 ₩100,000 할인</span><span class="pick__save">리깅 ₩100,000↓</span></button><button class="pick" type="button" data-c="야냐" data-d="100000" data-b="" aria-pressed="false"><b>야냐</b><span>일러스트 ₩100,000 할인</span><span class="pick__save">리깅 ₩100,000↓</span></button><button class="pick" type="button" data-c="냥찬" data-d="100000" data-b="신헤어 (선착순 3명 한정)" aria-pressed="false"><b>냥찬</b><span>일러스트 ₩100,000↓ + 신헤어</span><span class="pick__save">리깅 ₩100,000↓ + 신헤어</span></button></div>
+          <div class="cols"><button class="pick" type="button" data-c="Cooing" data-d="100000" data-b="" aria-pressed="false"><b>Cooing</b><span>일러스트 <span class="nw">₩100,000 할인</span></span><span class="pick__save"><span class="nw">리깅 ₩100,000↓</span></span></button><button class="pick" type="button" data-c="쿠리" data-d="100000" data-b="" aria-pressed="false"><b>쿠리</b><span>일러스트 <span class="nw">₩50,000 할인</span></span><span class="pick__save"><span class="nw">리깅 ₩100,000↓</span></span></button><button class="pick" type="button" data-c="피치" data-d="100000" data-b="표정 3종 무료" aria-pressed="false"><b>피치</b><span>일러스트 <span class="nw">₩50,000 할인</span></span><span class="pick__save"><span class="nw">리깅 ₩100,000↓</span> + 표정 3종 무료</span></button><button class="pick" type="button" data-c="맹이" data-d="100000" data-b="" aria-pressed="false"><b>맹이</b><span>일러스트 <span class="nw">₩100,000 할인</span></span><span class="pick__save"><span class="nw">리깅 ₩100,000↓</span></span></button><button class="pick" type="button" data-c="야냐" data-d="100000" data-b="" aria-pressed="false"><b>야냐</b><span>일러스트 <span class="nw">₩100,000 할인</span></span><span class="pick__save"><span class="nw">리깅 ₩100,000↓</span></span></button><button class="pick" type="button" data-c="냥찬" data-d="100000" data-b="신헤어 (선착순 3명 한정)" aria-pressed="false"><b>냥찬</b><span>일러스트 <span class="nw">₩100,000↓</span> + 신헤어</span><span class="pick__save"><span class="nw">리깅 ₩100,000↓</span> + 신헤어</span></button></div>
         </div>
         <div class="card rv">
           <p class="card__t"><em>4</em>추가 옵션 <small>해당 시 선택</small></p>
